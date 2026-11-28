@@ -39,6 +39,7 @@ Solo hay dos tipos de cuenta: la del administrador y la de cada alumno. Ser inst
 - [x] Web: pruebas de navegación por rol, gestión de agenda del instructor sin cursos ni salas, y calendario de solo lectura para `USER`.
 - [x] Android consume la API del backend (perfil, formas, calendario, participación y agenda) con las mismas reglas por rol que la web.
 - [x] Pruebas unitarias Android (.\gradlew.bat :app:testDebugUnitTest) de mapeo de respuestas y validaciones.
+- Android usa por defecto `https://kungfuschoolwebpagerailway-production.up.railway.app`; una dirección personalizada se conserva y puede cambiarse desde «Servidor» en el inicio de sesión. El selector de idioma ofrece español, catalán e inglés en el inicio de sesión y en Cuenta. Se traducen las pantallas y los errores conocidos del servidor; los mensajes desconocidos y los datos introducidos por la escuela se muestran tal como se reciben.
 - [ ] Hacer una prueba manual de los flujos web en el PC Windows de la escuela siguiendo [PRUEBA-WINDOWS.md](PRUEBA-WINDOWS.md).
 
 ### 3. Preparar entorno privado de prealfa — pendiente de proveedor y secretos
@@ -116,7 +117,7 @@ npm run build
 
 - Backend: typecheck, lint, **16 pruebas**, build y `npm audit`; todo pasa y la auditoría da 0 vulnerabilidades.
 - Web: **8 pruebas**, lint, build y auditoría completa; todo pasa y la auditoría da 0 vulnerabilidades.
-- Android: no se ha cambiado; `./gradlew test` no pudo arrancar porque este entorno no tiene un runtime Java instalado. Además, el prototipo Android aún no llama a esta API.
+- Android: compilación de depuración y pruebas unitarias con `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline`; prueba manual en dispositivo pendiente.
 - Windows y prueba manual con el maestro/instructores: pendientes.
 
 ## Pendiente para poder invitar al grupo
